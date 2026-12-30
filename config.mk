@@ -54,8 +54,12 @@ PRODUCT_PACKAGES += \
     GlanceableHubSysuiConfigOverlay \
     LauncherIconsOverlay \
     PixelLauncherOverlayCustom \
-    PixelSetupWizardOverlayExpressive \
     SystemIntelligenceConfigOverlay
+
+# PixelOS GApps supplies its own RRO with the same Android package name.
+ifeq ($(and $(filter true,$(WITH_GMS)),$(wildcard vendor/pixel/gms/products/gms.mk)),)
+PRODUCT_PACKAGES += PixelSetupWizardOverlayExpressive
+endif
 
 # Fonts
 PRODUCT_PACKAGES += \
